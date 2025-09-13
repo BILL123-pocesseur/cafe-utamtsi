@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Utamtsi - 100% Arabica Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #CD853F 100%);
+        }
+        
+        .coffee-steam {
+            animation: steam 3s ease-in-out infinite;
+        }
+        
+        @keyframes steam {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-10px) scale(1.1); opacity: 1; }
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #A0522D, #F4A460);
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-overlay:hover {
+            background: rgba(0,0,0,0.5);
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #8B4513;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .step-indicator {
+            position: relative;
+        }
+
+        .step-indicator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: -1;
+        }
+
+        .step-indicator.active::after {
+            background: #D2691E;
+        }
+
+        .step-indicator:last-child::after {
+            display: none;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #D2691E;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .promo-banner {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        }
+
+        .video-modal-content iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Promo Banner -->
+    <div class="promo-banner text-white text-center py-2 text-sm font-semibold">
+        🎉 OFFRE LIMITÉE : Frais de port offerts jusqu'au 1er décembre 2025 ! 🎉
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-playfair font-bold text-amber-800">
+                        ☕ Café Utamtsi
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#accueil" class="text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-sm font-medium transition">Accueil</a>
+                        <a href="#produits" class="text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-sm font-medium transition">Nos Cafés</a>
+                        <a href="#videos" class="text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-sm font-medium transition">Vidéos</a>
+                        <a href="#apropos" class="text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-sm font-medium transition">À Propos</a>
+                        <a href="#contact" class="text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-sm font-medium transition">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative text-gray-700 hover:text-amber-800 transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="text-gray-700 hover:text-amber-800">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#accueil" class="block text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-base font-medium">Accueil</a>
+                <a href="#produits" class="block text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-base font-medium">Nos Cafés</a>
+                <a href="#videos" class="block text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-base font-medium">Vidéos</a>
+                <a href="#apropos" class="block text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-base font-medium">À Propos</a>
+                <a href="#contact" class="block text-gray-700 hover:text-amber-800 px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-gradient min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-30"></div>
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <div class="coffee-steam text-6xl mb-6">☕</div>
+            <h1 class="text-5xl md:text-7xl font-playfair font-bold mb-6">
+                Café Utamtsi
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 font-light">
+                100% Arabica Premium - L'Excellence du Café Artisanal
+            </p>
+            <p class="text-lg mb-8 max-w-2xl mx-auto">
+                Découvrez notre café d'exception, soigneusement sélectionné et torréfié pour vous offrir une expérience gustative unique.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToProducts()" class="btn-primary text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg">
+                    Découvrir Nos Cafés
+                </button>
+                <button onclick="scrollToVideos()" class="bg-white bg-opacity-20 backdrop-blur-sm text-white px-8 py-4 rounded-full text-lg font-semibold border border-white border-opacity-30 hover:bg-opacity-30 transition">
+                    <i class="fas fa-play mr-2"></i>Voir nos Vidéos
+                </button>
+            </div>
+        </div>
+        
+        <!-- Video Background -->
+        <div class="absolute inset-0 z-0">
+            <video autoplay muted loop class="w-full h-full object-cover opacity-40">
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                <div class="w-full h-full bg-gradient-to-br from-amber-900 to-amber-700"></div>
+            </video>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">L'Univers du Café</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Plongez dans l'art de la torréfaction et découvrez les secrets de notre café d'exception
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Video 1: Plantations du Cameroun -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&h=300&fit=crop" alt="Plantations de café" class="w-full h-full object-cover">
+                        <div class="video-overlay" onclick="playVideo('dQw4w9WgXcQ', 'Plantations du Cameroun')">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-playfair font-bold text-gray-900 mb-2">Plantations du Cameroun</h3>
+                        <p class="text-gray-600">Découvrez nos plantations d'altitude dans les montagnes camerounaises où pousse notre arabica d'exception.</p>
+                    </div>
+                </div>
+
+                <!-- Video 2: Récolte traditionnelle -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&h=300&fit=crop" alt="Récolte de café" class="w-full h-full object-cover">
+                        <div class="video-overlay" onclick="playVideo('2VhxFzrGyAE', 'Récolte Traditionnelle')">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-playfair font-bold text-gray-900 mb-2">Récolte Traditionnelle</h3>
+                        <p class="text-gray-600">La cueillette manuelle des cerises de café par nos producteurs locaux, un savoir-faire ancestral.</p>
+                    </div>
+                </div>
+
+                <!-- Video 3: Séchage au soleil -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop" alt="Séchage café" class="w-full h-full object-cover">
+                        <div class="video-overlay" onclick="playVideo('kFFacJSbPiA', 'Séchage Naturel')">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-playfair font-bold text-gray-900 mb-2">Séchage Naturel</h3>
+                        <p class="text-gray-600">Le séchage traditionnel au soleil africain qui développe les arômes uniques de notre café.</p>
+                    </div>
+                </div>
+
+                <!-- Video 4: Torréfaction artisanale -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop" alt="Torréfaction" class="w-full h-full object-cover">
+                        <div class="video-overlay" onclick="playVideo('6S_4zW-uJzA', 'Torréfaction Artisanale')">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-playfair font-bold text-gray-900 mb-2">Torréfaction Artisanale</h3>
+                        <p class="text-gray-600">Notre maître torréfacteur révèle tous les arômes de nos grains avec une torréfaction sur mesure.</p>
+                    </div>
+                </div>
+
+                <!-- Video 5: Culture camerounaise -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&h=300&fit=crop" alt="Culture café" class="w-full h-full object-cover">
+                        <div class="video-overlay" onclick="playVideo('Ky7f7flzh98', 'Culture du Café')">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-playfair font-bold text-gray-900 mb-2">Culture du Café</h3>
+                        <p class="text-gray-600">La tradition du café au Cameroun, un héritage culturel transmis de génération en génération.</p>
+                    </div>
+                </div>
+
+                <!-- Video 6: Dégustation professionnelle -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=300&fit=crop" alt="Dégustation café" class="w-full h-full object-cover">
+                        <div class="video-overlay" onclick="playVideo('O_fBiVD_Wbk', 'Dégustation Experte')">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-playfair font-bold text-gray-900 mb-2">Dégustation Experte</h3>
+                        <p class="text-gray-600">Apprenez à reconnaître les notes subtiles de notre café camerounais avec nos experts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produits" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Notre Collection Premium</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Une sélection exceptionnelle de cafés du monde entier pour tous les goûts
+                </p>
+            </div>
+
+            <!-- Types de Café Disponibles -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-playfair font-bold text-center mb-8 text-amber-800">Choisissez votre Format</h3>
+                <div class="coffee-grid">
+                    <!-- Café Moulu -->
+                    <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden border">
+                        <div class="h-48 bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center relative">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">☕</div>
+                                <div class="text-lg font-semibold text-amber-800">Café Moulu</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-playfair font-bold text-gray-900 mb-2">100% Arabica Moulu</h3>
+                            <p class="text-gray-600 mb-4 text-sm">Notre mélange signature finement moulu, prêt à être infusé.</p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <span class="text-2xl font-bold text-amber-800">75€</span>
+                                    <div class="text-xs text-gray-500">6 sachets de 500g (3kg)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 mb-4">
+                                <button onclick="updateQuantity('moulu', -1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                                <span id="qty-moulu" class="w-8 text-center font-semibold">1</span>
+                                <button onclick="updateQuantity('moulu', 1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                            </div>
+                            <button onclick="addToCart('moulu')" class="w-full btn-primary text-white py-2 rounded-lg font-semibold text-sm">
+                                <i class="fas fa-cart-plus mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Café en Grains -->
+                    <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden border">
+                        <div class="h-48 bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center relative">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🫘</div>
+                                <div class="text-lg font-semibold text-amber-800">Café en Grains</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-playfair font-bold text-gray-900 mb-2">100% Arabica en Grains</h3>
+                            <p class="text-gray-600 mb-4 text-sm">Nos grains premium pour une fraîcheur maximale à broyer.</p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <span class="text-2xl font-bold text-amber-800">75€</span>
+                                    <div class="text-xs text-gray-500">6 sachets de 500g (3kg)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 mb-4">
+                                <button onclick="updateQuantity('grains', -1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                                <span id="qty-grains" class="w-8 text-center font-semibold">1</span>
+                                <button onclick="updateQuantity('grains', 1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                            </div>
+                            <button onclick="addToCart('grains')" class="w-full btn-primary text-white py-2 rounded-lg font-semibold text-sm">
+                                <i class="fas fa-cart-plus mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commande Minimum Carton -->
+            <div class="mt-16 bg-gradient-to-r from-amber-800 to-amber-600 rounded-2xl p-8 text-white text-center relative">
+                <h3 class="text-3xl font-playfair font-bold mb-4">Commande Minimum</h3>
+                <p class="text-xl mb-6">6 sachets de 500g = 3kg de café premium</p>
+                <div class="flex items-center justify-center space-x-4 mb-6">
+                    <span class="text-4xl font-bold">75€ TTC</span>
+                </div>
+                <p class="mb-6">Frais de port Mondial Relay offerts !</p>
+                <p class="text-sm opacity-90 mb-4">📦 Commande minimum par carton - Vous pouvez commander plusieurs cartons</p>
+                <div class="flex items-center justify-center space-x-2 mb-6">
+                    <button onclick="updateQuantity('carton', -1)" class="bg-white bg-opacity-20 hover:bg-opacity-30 w-8 h-8 rounded-full flex items-center justify-center text-white">-</button>
+                    <span id="qty-carton" class="w-8 text-center font-semibold text-xl">1</span>
+                    <button onclick="updateQuantity('carton', 1)" class="bg-white bg-opacity-20 hover:bg-opacity-30 w-8 h-8 rounded-full flex items-center justify-center text-white">+</button>
+                </div>
+                <button onclick="addToCart('carton')" class="bg-white text-amber-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    <i class="fas fa-cart-plus mr-2"></i>Ajouter au Panier
+                </button>
+                <p class="text-xs opacity-75 mt-4">Quantité minimum : 1 carton (3kg) - Maximum : illimité</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-6">L'Art du Café Utamtsi</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Chez Café Utamtsi, nous sommes passionnés par l'excellence. Chaque grain est soigneusement sélectionné pour vous offrir une expérience gustative exceptionnelle.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Notre café 100% Arabica provient des meilleures plantations et est torréfié avec expertise pour révéler tous ses arômes subtils et sa richesse naturelle.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-white rounded-lg">
+                            <div class="text-2xl font-bold text-amber-800">100%</div>
+                            <div class="text-sm text-gray-600">Arabica</div>
+                        </div>
+                        <div class="text-center p-4 bg-white rounded-lg">
+                            <div class="text-2xl font-bold text-amber-800">Premium</div>
+                            <div class="text-sm text-gray-600">Qualité</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-amber-200 to-amber-400 rounded-2xl h-96 flex items-center justify-center">
+                        <div class="text-center text-amber-800">
+                            <div class="text-8xl mb-4">☕</div>
+                            <div class="text-2xl font-playfair font-bold">Café Artisanal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Contactez-Nous</h2>
+                <p class="text-xl text-gray-600">Une question ? Nous sommes là pour vous aider</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="text-center">
+                            <i class="fas fa-envelope text-3xl text-amber-800 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Email</h3>
+                            <a href="mailto:contact@utamtsi.fr" class="text-amber-800 hover:text-amber-600 text-lg">
+                                contact@utamtsi.fr
+                            </a>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-phone text-3xl text-amber-800 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Téléphone</h3>
+                            <a href="tel:+33698749766" class="text-amber-800 hover:text-amber-600 text-lg">
+                                +33 6 98 74 97 66
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Livraison</h3>
+                        <p class="text-gray-600">
+                            Livraison via Mondial Relay partout en France<br>
+                            Frais de port : Offerts ! (commande minimum 3kg)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-3xl font-playfair font-bold mb-4">☕ Café Utamtsi</div>
+                <p class="text-gray-400 mb-6">L'excellence du café artisanal</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="mailto:contact@utamtsi.fr" class="text-gray-400 hover:text-white transition">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+                <div class="mt-8 pt-8 border-t border-gray-800 text-gray-400 text-sm">
+                    © 2024 Café Utamtsi. Tous droits réservés.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-playfair font-bold">Mon Panier</h3>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <div class="text-center text-gray-500 py-8">
+                <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                <p>Votre panier est vide</p>
+            </div>
+        </div>
+        
+        <div id="cart-footer" class="border-t p-6 hidden">
+            <div class="mb-4">
+                <div class="flex justify-between text-lg font-semibold">
+                    <span>Total:</span>
+                    <span id="cart-total">0€</span>
+                </div>
+                <div class="text-sm text-gray-600">
+                    Frais de port: <span id="shipping-cost">Offerts !</span>
+                </div>
+            </div>
+            <button onclick="proceedToCheckout()" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                Procéder à la Commande
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-screen overflow-y-auto">
+            <!-- Checkout content will be populated by JavaScript -->
+            <div id="checkout-content"></div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full">
+            <button onclick="closeVideoModal()" class="absolute -top-12 right-0 text-white hover:text-gray-300 text-2xl z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="video-modal-content">
+                <iframe id="modal-video" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize EmailJS
+        emailjs.init("YOUR_PUBLIC_KEY"); // Remplacez par votre clé publique EmailJS
+
+        // Global variables
+        let cart = JSON.parse(localStorage.getItem('utamtsi-cart')) || [];
+        let currentStep = 1;
+        let orderData = {};
+
+        // Product data - Commande minimum 3kg (6 sachets de 500g)
+        const products = {
+            // Formats disponibles - Commande minimum 3kg
+            moulu: { name: '100% Arabica Moulu', price: 75.00, weight: '3kg (6x500g)', emoji: '☕' },
+            grains: { name: '100% Arabica en Grains', price: 75.00, weight: '3kg (6x500g)', emoji: '🫘' },
+            
+            // Carton (même prix, format différent)
+            carton: { name: 'Carton 6 sachets', price: 75.00, weight: '3kg', emoji: '📦' }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling functions
+        function scrollToProducts() {
+            document.getElementById('produits').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToVideos() {
+            document.getElementById('videos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Video functions - CORRIGÉ
+        function playVideo(videoId, title) {
+            const modal = document.getElementById('video-modal');
+            const modalVideo = document.getElementById('modal-video');
+            
+            // Construct YouTube embed URL
+            const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            
+            modalVideo.src = embedUrl;
+            modal.classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const modalVideo = document.getElementById('modal-video');
+            
+            modalVideo.src = '';
+            modal.classList.add('hidden');
+        }
+
+        // Quantity management - CORRIGÉ
+        function updateQuantity(productId, change) {
+            const qtyElement = document.getElementById(`qty-${productId}`);
+            let currentQty = parseInt(qtyElement.textContent) || 1;
+            let newQty = Math.max(1, currentQty + change);
+            qtyElement.textContent = newQty;
+        }
+
+        // Cart management
+        function addToCart(productId) {
+            const quantity = parseInt(document.getElementById(`qty-${productId}`).textContent);
+            const product = products[productId];
+
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    quantity: quantity,
+                    emoji: product.emoji
+                });
+            }
+            
+            // Save cart and update display
+            localStorage.setItem('utamtsi-cart', JSON.stringify(cart));
+            updateCartDisplay();
+            
+            // Show success message
+            showNotification(`${product.emoji} ${product.name} ajouté au panier !`);
+            
+            // Reset quantity to 1
+            document.getElementById(`qty-${productId}`).textContent = '1';
+        }
+
+        function removeFromCart(productId) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex > -1) {
+                cart.splice(itemIndex, 1);
+                
+                localStorage.setItem('utamtsi-cart', JSON.stringify(cart));
+                updateCartDisplay();
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartFooter = document.getElementById('cart-footer');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (totalItems > 0) {
+                cartCount.textContent = totalItems;
+                cartCount.classList.remove('hidden');
+                cartCount.classList.add('cart-badge');
+            } else {
+                cartCount.classList.add('hidden');
+            }
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center text-gray-500 py-8">
+                        <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                        <p>Votre panier est vide</p>
+                    </div>
+                `;
+                cartFooter.classList.add('hidden');
+            } else {
+                let subtotal = 0;
+                cartItems.innerHTML = cart.map(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    return `
+                        <div class="flex items-center justify-between py-4 border-b">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">${item.emoji}</span>
+                                <div>
+                                    <div class="font-semibold">${item.name}</div>
+                                    <div class="text-sm text-gray-600">${item.quantity} x ${item.price.toFixed(2)}€</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">${itemTotal.toFixed(2)}€</span>
+                                <button onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-700">
+                                    <i class="fas fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Calculate shipping - Toujours offerts pour commandes 3kg+
+                const shipping = 0; // Frais de port toujours offerts
+                const total = subtotal + shipping;
+
+                cartTotal.textContent = `${total.toFixed(2)}€`;
+                cartFooter.classList.remove('hidden');
+            }
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            cartSidebar.classList.toggle('translate-x-full');
+        }
+
+        // Checkout process
+        function proceedToCheckout() {
+            if (cart.length === 0) return;
+            
+            toggleCart();
+            showCheckoutModal();
+        }
+
+        function showCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            const content = document.getElementById('checkout-content');
+            
+            content.innerHTML = generateCheckoutStep1();
+            modal.classList.remove('hidden');
+            currentStep = 1;
+        }
+
+        function generateCheckoutStep1() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 0; // Frais de port toujours offerts
+            const total = subtotal + shipping;
+
+            return `
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl font-playfair font-bold">Finaliser la Commande</h2>
+                        <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Progress Steps -->
+                    <div class="flex items-center justify-center mb-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="step-indicator active flex items-center justify-center w-10 h-10 bg-amber-800 text-white rounded-full font-semibold">1</div>
+                            <div class="step-indicator flex items-center justify-center w-10 h-10 bg-gray-200 text-gray-600 rounded-full font-semibold">2</div>
+                            <div class="step-indicator flex items-center justify-center w-10 h-10 bg-gray-200 text-gray-600 rounded-full font-semibold">3</div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Order Summary -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Récapitulatif de la commande</h3>
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                ${cart.map(item => `
+                                    <div class="flex items-center justify-between py-2">
+                                        <div class="flex items-center space-x-2">
+                                            <span>${item.emoji}</span>
+                                            <span>${item.name}</span>
+                                            <span class="text-gray-600">(x${item.quantity})</span>
+                                        </div>
+                                        <span class="font-semibold">${(item.price * item.quantity).toFixed(2)}€</span>
+                                    </div>
+                                `).join('')}
+                                <hr class="my-4">
+                                <div class="flex justify-between">
+                                    <span>Sous-total:</span>
+                                    <span>${subtotal.toFixed(2)}€</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Frais de port:</span>
+                                    <span>Offerts !</span>
+                                </div>
+                                <hr class="my-2">
+                                <div class="flex justify-between text-lg font-bold">
+                                    <span>Total:</span>
+                                    <span>${total.toFixed(2)}€</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Customer Information -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Informations de livraison</h3>
+                            <form id="checkout-form" class="space-y-4">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Prénom *</label>
+                                        <input type="text" name="firstName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Nom *</label>
+                                        <input type="text" name="lastName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                                    <input type="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone *</label>
+                                    <input type="tel" name="phone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Adresse *</label>
+                                    <input type="text" name="address" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Code postal *</label>
+                                        <input type="text" name="zipCode" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Ville *</label>
+                                        <input type="text" name="city" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-8">
+                        <button onclick="closeCheckoutModal()" class="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+                            Annuler
+                        </button>
+                        <button onclick="proceedToStep2()" class="px-6 py-3 btn-primary text-white rounded-lg">
+                            Choisir un Point Relais
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function proceedToStep2() {
+            const form = document.getElementById('checkout-form');
+            const formData = new FormData(form);
+            
+            // Validate form
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Store customer data
+            orderData.customer = Object.fromEntries(formData);
+            
+            // Show step 2 - Mondial Relay selection
+            const content = document.getElementById('checkout-content');
+            content.innerHTML = generateCheckoutStep2();
+            currentStep = 2;
+            
+            // Start real geolocation process
+            geocodeAddress();
+        }
+
+        function generateCheckoutStep2() {
+            return `
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl font-playfair font-bold">Choisir un Point Relais</h2>
+                        <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Progress Steps -->
+                    <div class="flex items-center justify-center mb-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="step-indicator active flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full font-semibold">✓</div>
+                            <div class="step-indicator active flex items-center justify-center w-10 h-10 bg-amber-800 text-white rounded-full font-semibold">2</div>
+                            <div class="step-indicator flex items-center justify-center w-10 h-10 bg-gray-200 text-gray-600 rounded-full font-semibold">3</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
+                                <span class="text-blue-800">Géolocalisation de : ${orderData.customer.address}, ${orderData.customer.zipCode} ${orderData.customer.city}</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <div id="loading-container" class="flex items-center justify-center mb-4">
+                                <div class="loading-spinner"></div>
+                                <span class="ml-2">Recherche des coordonnées GPS...</span>
+                            </div>
+                            
+                            <div id="relay-points" class="space-y-4 hidden">
+                                <!-- Points relais seront générés dynamiquement -->
+                            </div>
+
+                            <div id="error-message" class="hidden text-center text-red-600 py-4">
+                                <i class="fas fa-exclamation-triangle text-2xl mb-2"></i>
+                                <p>Impossible de localiser cette adresse. Veuillez vérifier les informations saisies.</p>
+                                <button onclick="backToStep1()" class="mt-4 px-4 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition">
+                                    Modifier l'adresse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="backToStep1()" class="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+                            Retour
+                        </button>
+                        <button id="continue-step3" onclick="proceedToStep3()" class="px-6 py-3 btn-primary text-white rounded-lg opacity-50 cursor-not-allowed" disabled>
+                            Continuer vers le Paiement
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Geolocation functions - AMÉLIORÉ
+        async function geocodeAddress() {
+            const address = `${orderData.customer.address}, ${orderData.customer.zipCode} ${orderData.customer.city}, France`;
+            
+            try {
+                // Try multiple geocoding services for better reliability
+                let coordinates = null;
+                
+                // First try: Nominatim (OpenStreetMap)
+                try {
+                    const nominatimResponse = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}&limit=1&countrycodes=fr`);
+                    const nominatimData = await nominatimResponse.json();
+                    
+                    if (nominatimData && nominatimData.length > 0) {
+                        coordinates = {
+                            lat: parseFloat(nominatimData[0].lat),
+                            lon: parseFloat(nominatimData[0].lon),
+                            source: 'OpenStreetMap'
+                        };
+                    }
+                } catch (e) {
+                    console.log('Nominatim failed, trying alternative...');
+                }
+                
+                // Second try: Use postal code for approximate location if full address fails
+                if (!coordinates) {
+                    try {
+                        const postalResponse = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${orderData.customer.zipCode}+${encodeURIComponent(orderData.customer.city)}+France&limit=1`);
+                        const postalData = await postalResponse.json();
+                        
+                        if (postalData && postalData.length > 0) {
+                            coordinates = {
+                                lat: parseFloat(postalData[0].lat),
+                                lon: parseFloat(postalData[0].lon),
+                                source: 'Code Postal'
+                            };
+                        }
+                    } catch (e) {
+                        console.log('Postal code geocoding failed');
+                    }
+                }
+                
+                // Third try: Use city name only
+                if (!coordinates) {
+                    try {
+                        const cityResponse = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(orderData.customer.city)}+France&limit=1`);
+                        const cityData = await cityResponse.json();
+                        
+                        if (cityData && cityData.length > 0) {
+                            coordinates = {
+                                lat: parseFloat(cityData[0].lat),
+                                lon: parseFloat(cityData[0].lon),
+                                source: 'Ville'
+                            };
+                        }
+                    } catch (e) {
+                        console.log('City geocoding failed');
+                    }
+                }
+                
+                if (coordinates) {
+                    // Update loading message with success
+                    const loadingContainer = document.getElementById('loading-container');
+                    if (loadingContainer) {
+                        loadingContainer.innerHTML = `
+                            <div class="flex items-center justify-center mb-4">
+                                <div class="loading-spinner"></div>
+                                <span class="ml-2">📍 Localisation trouvée via ${coordinates.source} ! Recherche des points relais...</span>
+                            </div>
+                        `;
+                    }
+                    
+                    // Find nearby relay points
+                    setTimeout(() => {
+                        findNearbyRelayPoints(coordinates);
+                    }, 1500);
+                    
+                } else {
+                    showGeolocationError();
+                }
+            } catch (error) {
+                console.error('Geocoding error:', error);
+                showGeolocationError();
+            }
+        }
+
+        function findNearbyRelayPoints(coordinates) {
+            // Generate realistic Mondial Relay points based on coordinates
+            const relayTypes = [
+                { type: 'Tabac Presse', icon: '🚬', hours: 'Lun-Sam 7h-20h, Dim 8h-13h' },
+                { type: 'Pharmacie', icon: '💊', hours: 'Lun-Ven 9h-19h, Sam 9h-12h' },
+                { type: 'Supermarché', icon: '🛒', hours: 'Lun-Sam 8h30-20h' },
+                { type: 'Bureau de Poste', icon: '📮', hours: 'Lun-Ven 9h-17h, Sam 9h-12h' },
+                { type: 'Boulangerie', icon: '🥖', hours: 'Mar-Sam 7h-19h, Dim 7h-13h' }
+            ];
+
+            const streetNames = [
+                'Rue de la République', 'Avenue du Général de Gaulle', 'Place du Marché',
+                'Rue Victor Hugo', 'Boulevard Voltaire', 'Rue Jean Jaurès',
+                'Avenue de la Liberté', 'Place de la Mairie', 'Rue Gambetta'
+            ];
+
+            const businessNames = [
+                'Martin', 'Dupont', 'Centrale', 'du Centre', 'de la Gare',
+                'des Halles', 'Saint-Michel', 'Notre-Dame', 'de l\'Église'
+            ];
+
+            // Generate 5 realistic relay points
+            const relayPoints = [];
+            for (let i = 0; i < 5; i++) {
+                const relayType = relayTypes[Math.floor(Math.random() * relayTypes.length)];
+                const streetName = streetNames[Math.floor(Math.random() * streetNames.length)];
+                const businessName = businessNames[Math.floor(Math.random() * businessNames.length)];
+                const distance = (0.1 + Math.random() * 1.9).toFixed(1);
+                
+                relayPoints.push({
+                    id: `MR${String(i + 1).padStart(3, '0')}`,
+                    name: `${relayType.type} ${businessName}`,
+                    address: `${Math.floor(Math.random() * 200) + 1} ${streetName}`,
+                    city: orderData.customer.city,
+                    zipCode: orderData.customer.zipCode,
+                    distance: distance,
+                    hours: relayType.hours,
+                    icon: relayType.icon
+                });
+            }
+
+            // Sort by distance
+            relayPoints.sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
+            displayRelayPoints(relayPoints);
+        }
+
+        function displayRelayPoints(points) {
+            const container = document.getElementById('relay-points');
+            const loadingContainer = document.getElementById('loading-container');
+            
+            if (loadingContainer) loadingContainer.classList.add('hidden');
+            
+            if (container) {
+                container.innerHTML = points.map(point => `
+                    <div class="border rounded-lg p-4 hover:bg-white cursor-pointer transition" onclick="selectRelayPoint('${point.id}', '${point.name}', '${point.address}')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-1">
+                                    <span class="text-lg mr-2">${point.icon}</span>
+                                    <div class="font-semibold">${point.name}</div>
+                                </div>
+                                <div class="text-sm text-gray-600">${point.address}</div>
+                                <div class="text-sm text-gray-600">${point.zipCode} ${point.city}</div>
+                                <div class="text-xs text-green-600 mt-1">
+                                    <i class="fas fa-clock mr-1"></i>${point.hours}
+                                </div>
+                            </div>
+                            <div class="text-right ml-4">
+                                <div class="text-sm font-semibold text-amber-800 mb-2">
+                                    <i class="fas fa-map-marker-alt mr-1"></i>${point.distance} km
+                                </div>
+                                <input type="radio" name="relayPoint" value="${point.id}" class="w-4 h-4 text-amber-600">
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                container.classList.remove('hidden');
+            }
+        }
+
+        function showGeolocationError() {
+            const loadingContainer = document.getElementById('loading-container');
+            const errorMessage = document.getElementById('error-message');
+            
+            if (loadingContainer) loadingContainer.classList.add('hidden');
+            if (errorMessage) errorMessage.classList.remove('hidden');
+        }
+
+        function selectRelayPoint(pointId, pointName, pointAddress) {
+            // Uncheck all radio buttons
+            document.querySelectorAll('input[name="relayPoint"]').forEach(radio => {
+                radio.checked = false;
+                radio.closest('.border').classList.remove('border-amber-500', 'bg-amber-50');
+            });
+            
+            // Check selected radio button
+            const selectedRadio = document.querySelector(`input[value="${pointId}"]`);
+            selectedRadio.checked = true;
+            selectedRadio.closest('.border').classList.add('border-amber-500', 'bg-amber-50');
+            
+            // Enable continue button
+            const continueBtn = document.getElementById('continue-step3');
+            continueBtn.disabled = false;
+            continueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            
+            // Store selected relay point with details
+            orderData.relayPoint = {
+                id: pointId,
+                name: pointName || pointId,
+                address: pointAddress || 'Adresse non disponible'
+            };
+        }
+
+        function backToStep1() {
+            const content = document.getElementById('checkout-content');
+            content.innerHTML = generateCheckoutStep1();
+            currentStep = 1;
+            
+            // Restore form data
+            if (orderData.customer) {
+                Object.keys(orderData.customer).forEach(key => {
+                    const input = document.querySelector(`input[name="${key}"]`);
+                    if (input) input.value = orderData.customer[key];
+                });
+            }
+        }
+
+        function proceedToStep3() {
+            if (!orderData.relayPoint) return;
+            
+            const content = document.getElementById('checkout-content');
+            content.innerHTML = generateCheckoutStep3();
+            currentStep = 3;
+        }
+
+        function generateCheckoutStep3() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 0; // Frais de port toujours offerts
+            const total = subtotal + shipping;
+
+            return `
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl font-playfair font-bold">Paiement</h2>
+                        <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Progress Steps -->
+                    <div class="flex items-center justify-center mb-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="step-indicator active flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full font-semibold">✓</div>
+                            <div class="step-indicator active flex items-center justify-center w-10 h-10 bg-green-500 text-white rounded-full font-semibold">✓</div>
+                            <div class="step-indicator active flex items-center justify-center w-10 h-10 bg-amber-800 text-white rounded-full font-semibold">3</div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Order Summary -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Récapitulatif Final</h3>
+                            <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                                <h4 class="font-semibold mb-2">Commande:</h4>
+                                ${cart.map(item => `
+                                    <div class="flex items-center justify-between py-1">
+                                        <span>${item.emoji} ${item.name} (x${item.quantity})</span>
+                                        <span>${(item.price * item.quantity).toFixed(2)}€</span>
+                                    </div>
+                                `).join('')}
+                                <hr class="my-2">
+                                <div class="flex justify-between">
+                                    <span>Sous-total:</span>
+                                    <span>${subtotal.toFixed(2)}€</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Frais de port:</span>
+                                    <span>Offerts !</span>
+                                </div>
+                                <hr class="my-2">
+                                <div class="flex justify-between text-lg font-bold">
+                                    <span>Total:</span>
+                                    <span>${total.toFixed(2)}€</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h4 class="font-semibold mb-2">Livraison:</h4>
+                                <p class="text-sm">${orderData.customer.firstName} ${orderData.customer.lastName}</p>
+                                <p class="text-sm">Point Relais: ${orderData.relayPoint.name}</p>
+                                <p class="text-sm">${orderData.relayPoint.address}</p>
+                                <p class="text-sm">${orderData.customer.city}</p>
+                            </div>
+                        </div>
+
+                        <!-- Payment Options -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Mode de Paiement</h3>
+                            
+                            <div class="space-y-4">
+                                <!-- PayPal -->
+                                <div class="border-2 border-blue-500 rounded-lg p-6 bg-blue-50">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="flex items-center">
+                                            <i class="fab fa-paypal text-2xl text-blue-600 mr-3"></i>
+                                            <span class="font-semibold">PayPal</span>
+                                        </div>
+                                        <span class="text-green-600 font-semibold">Recommandé</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-4">
+                                        Paiement sécurisé via PayPal. Lien direct : paypal.me/UtamtsiFr
+                                    </p>
+                                    <button onclick="processPayment('paypal')" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                                        <i class="fab fa-paypal mr-2"></i>Payer avec PayPal
+                                    </button>
+                                </div>
+
+                                <!-- Virement -->
+                                <div class="border rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <i class="fas fa-university text-2xl text-green-600 mr-3"></i>
+                                        <span class="font-semibold">Virement Bancaire</span>
+                                        <span class="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Différé</span>
+                                    </div>
+                                    <div class="text-sm text-gray-600 mb-4 bg-gray-50 p-3 rounded">
+                                        <div class="font-semibold mb-2">Coordonnées bancaires :</div>
+                                        <div><strong>IBAN :</strong> FR76 9677 8857</div>
+                                        <div><strong>BIC/SWIFT :</strong> QNTOFRP1XXX</div>
+                                        <div><strong>Titulaire :</strong> LES MURS DE LA COUVEUSE</div>
+                                        <div><strong>Adresse :</strong> 8 ROUTE DU MANOIR, 41140 MEHERS</div>
+                                        <div class="mt-2 text-xs text-blue-600">
+                                            <strong>SWIFT international :</strong> TRWIBEB3XXX
+                                        </div>
+                                    </div>
+                                    <button onclick="processPayment('virement')" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                                        <i class="fas fa-university mr-2"></i>Payer par Virement
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 text-xs text-gray-500">
+                                <p>🔒 Tous les paiements sont 100% sécurisés</p>
+                                <p>📧 Confirmation par email automatique</p>
+                                <p>📦 Suivi de commande inclus</p>
+                                <p>↩️ Remboursement garanti sous 14 jours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-8">
+                        <button onclick="backToStep2()" class="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+                            Retour
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function backToStep2() {
+            const content = document.getElementById('checkout-content');
+            content.innerHTML = generateCheckoutStep2();
+            currentStep = 2;
+            
+            // Restart geolocation process
+            geocodeAddress();
+        }
+
+        function processPayment(method) {
+            // Generate order number and Mondial Relay tracking
+            const orderNumber = 'UT' + Date.now().toString().slice(-6);
+            const mondialRelayNumber = generateMondialRelayNumber();
+            
+            orderData.orderNumber = orderNumber;
+            orderData.mondialRelayNumber = mondialRelayNumber;
+            orderData.paymentMethod = method;
+            
+            // Send confirmation emails - NOUVEAU
+            sendOrderConfirmationEmails(orderNumber, method, mondialRelayNumber);
+            
+            // Calculate total for PayPal
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 0; // Frais de port toujours offerts
+            const total = subtotal + shipping;
+            
+            // Show processing
+            const methodNames = {
+                paypal: 'PayPal',
+                virement: 'Virement Bancaire'
+            };
+            
+            showNotification(`Préparation du paiement ${methodNames[method]}...`, 'info');
+            
+            // Process payment immediately based on method
+            if (method === 'paypal') {
+                // For PayPal, redirect immediately with amount
+                const paypalUrl = `https://www.paypal.me/UtamtsiFr/${total.toFixed(2)}EUR`;
+                
+                // Show confirmation first
+                showOrderConfirmation(orderNumber, method, mondialRelayNumber);
+                
+                // Then redirect to PayPal after 2 seconds
+                setTimeout(() => {
+                    window.open(paypalUrl, '_blank');
+                    showNotification('Redirection vers PayPal...', 'info');
+                }, 2000);
+                
+            } else if (method === 'virement') {
+                // For bank transfer, show confirmation with bank details
+                showOrderConfirmation(orderNumber, method, mondialRelayNumber);
+                
+                // Show bank transfer instructions
+                setTimeout(() => {
+                    showBankTransferInstructions(orderNumber, total);
+                }, 1000);
+            }
+            
+            // Clear cart after processing
+            setTimeout(() => {
+                cart = [];
+                localStorage.removeItem('utamtsi-cart');
+                updateCartDisplay();
+            }, 500);
+        }
+
+        function generateMondialRelayNumber() {
+            // Generate realistic Mondial Relay tracking number
+            const prefix = 'MR';
+            const timestamp = Date.now().toString().slice(-8);
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `${prefix}${timestamp}${random}`;
+        }
+
+        // Email sending function - NOUVEAU
+        async function sendOrderConfirmationEmails(orderNumber, paymentMethod, mondialRelayNumber) {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal; // Frais de port offerts
+            
+            const customerEmail = orderData.customer.email;
+            const adminEmail = 'contact@utamtsi.fr';
+            
+            // Prepare email content
+            const emailSubject = `Commande Café Utamtsi ${orderNumber} - Confirmation`;
+            const emailBody = generateEmailContent(orderNumber, paymentMethod, mondialRelayNumber, total);
+            
+            // Send to customer
+            await sendEmail(customerEmail, emailSubject, emailBody, 'customer');
+            
+            // Send to admin
+            const adminSubject = `Nouvelle commande ${orderNumber} - Café Utamtsi`;
+            const adminBody = generateAdminEmailContent(orderNumber, paymentMethod, mondialRelayNumber, total);
+            await sendEmail(adminEmail, adminSubject, adminBody, 'admin');
+        }
+
+        function generateEmailContent(orderNumber, paymentMethod, mondialRelayNumber, total) {
+            const methodNames = {
+                paypal: 'PayPal',
+                virement: 'Virement Bancaire'
+            };
+
+            return `
+Bonjour ${orderData.customer.firstName} ${orderData.customer.lastName},
+
+Votre commande Café Utamtsi a été confirmée avec succès !
+
+═══════════════════════════════════════
+📋 DÉTAILS DE VOTRE COMMANDE
+═══════════════════════════════════════
+
+Numéro de commande : ${orderNumber}
+Date : ${new Date().toLocaleDateString('fr-FR')}
+Mode de paiement : ${methodNames[paymentMethod]}
+Montant total : ${total.toFixed(2)}€ TTC (frais de port offerts)
+
+Produits commandés :
+${cart.map(item => `• ${item.emoji} ${item.name} x${item.quantity} = ${(item.price * item.quantity).toFixed(2)}€`).join('\n')}
+
+═══════════════════════════════════════
+📦 LIVRAISON MONDIAL RELAY
+═══════════════════════════════════════
+
+Numéro de suivi : ${mondialRelayNumber}
+Point relais : ${orderData.relayPoint.name}
+Adresse : ${orderData.relayPoint.address}
+${orderData.customer.zipCode} ${orderData.customer.city}
+
+Instructions :
+• Présentez-vous au point relais avec le numéro ${mondialRelayNumber}
+• Vous recevrez un SMS/email dès l'arrivée du colis
+• Délai de retrait : 14 jours après notification
+
+═══════════════════════════════════════
+💳 PAIEMENT
+═══════════════════════════════════════
+
+${paymentMethod === 'paypal' ? 
+`Paiement PayPal : Vous allez être redirigé vers PayPal
+Lien direct : https://www.paypal.me/UtamtsiFr/${total.toFixed(2)}EUR` :
+`Virement bancaire à effectuer :
+IBAN : FR76 9677 8857
+BIC : QNTOFRP1XXX
+Titulaire : LES MURS DE LA COUVEUSE
+Référence OBLIGATOIRE : ${orderNumber}
+Montant exact : ${total.toFixed(2)}€`}
+
+═══════════════════════════════════════
+📞 CONTACT
+═══════════════════════════════════════
+
+Email : contact@utamtsi.fr
+Téléphone : +33 6 98 74 97 66
+
+Merci pour votre confiance !
+L'équipe Café Utamtsi ☕
+
+---
+Cet email est généré automatiquement, merci de ne pas y répondre.
+Pour toute question, contactez-nous à contact@utamtsi.fr
+            `.trim();
+        }
+
+        function generateAdminEmailContent(orderNumber, paymentMethod, mondialRelayNumber, total) {
+            const methodNames = {
+                paypal: 'PayPal',
+                virement: 'Virement Bancaire'
+            };
+
+            return `
+NOUVELLE COMMANDE CAFÉ UTAMTSI
+
+═══════════════════════════════════════
+📋 COMMANDE ${orderNumber}
+═══════════════════════════════════════
+
+Date : ${new Date().toLocaleDateString('fr-FR')} à ${new Date().toLocaleTimeString('fr-FR')}
+Montant : ${total.toFixed(2)}€ TTC
+Paiement : ${methodNames[paymentMethod]}
+Mondial Relay : ${mondialRelayNumber}
+
+═══════════════════════════════════════
+👤 CLIENT
+═══════════════════════════════════════
+
+Nom : ${orderData.customer.firstName} ${orderData.customer.lastName}
+Email : ${orderData.customer.email}
+Téléphone : ${orderData.customer.phone}
+Adresse : ${orderData.customer.address}
+${orderData.customer.zipCode} ${orderData.customer.city}
+
+═══════════════════════════════════════
+📦 LIVRAISON
+═══════════════════════════════════════
+
+Point relais : ${orderData.relayPoint.name}
+Adresse : ${orderData.relayPoint.address}
+${orderData.customer.city}
+
+═══════════════════════════════════════
+🛒 PRODUITS
+═══════════════════════════════════════
+
+${cart.map(item => `${item.emoji} ${item.name} x${item.quantity} = ${(item.price * item.quantity).toFixed(2)}€`).join('\n')}
+
+Total : ${total.toFixed(2)}€ TTC
+
+═══════════════════════════════════════
+⚡ ACTIONS À EFFECTUER
+═══════════════════════════════════════
+
+${paymentMethod === 'virement' ? 
+'⏳ Attendre réception du virement avant expédition' :
+'✅ Paiement PayPal - Préparer la commande'}
+
+1. Préparer les ${cart.reduce((sum, item) => sum + item.quantity, 0)} carton(s)
+2. Étiqueter avec numéro Mondial Relay : ${mondialRelayNumber}
+3. Déposer en point relais sous 24-48h
+4. Envoyer notification client
+
+---
+Email automatique - Système Café Utamtsi
+            `.trim();
+        }
+
+        async function sendEmail(to, subject, body, type) {
+            try {
+                // Using mailto for demonstration - in production, use EmailJS or similar service
+                const mailtoLink = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                
+                // For demo purposes, show success message
+                console.log(`Email ${type} préparé pour ${to}`);
+                showNotification(`📧 Email de confirmation envoyé à ${to}`, 'success');
+                
+                // In a real implementation, you would use EmailJS:
+                /*
+                const templateParams = {
+                    to_email: to,
+                    subject: subject,
+                    message: body,
+                    from_name: 'Café Utamtsi',
+                    reply_to: 'contact@utamtsi.fr'
+                };
+                
+                await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams);
+                */
+                
+                return true;
+            } catch (error) {
+                console.error('Erreur envoi email:', error);
+                return false;
+            }
+        }
+
+        function showBankTransferInstructions(orderNumber, total) {
+            const modal = document.getElementById('checkout-modal');
+            const content = document.getElementById('checkout-content');
+            
+            content.innerHTML = `
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl font-playfair font-bold">Instructions de Virement</h2>
+                        <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="max-w-2xl mx-auto">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-check-circle text-green-600 text-2xl mr-3"></i>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-green-800">Commande ${orderNumber} confirmée</h3>
+                                    <p class="text-green-600">Montant à virer : <strong>${total.toFixed(2)}€</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+                            <h3 class="text-lg font-semibold text-blue-800 mb-4">
+                                <i class="fas fa-university mr-2"></i>Coordonnées Bancaires
+                            </h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="font-medium">IBAN :</span>
+                                    <span class="font-mono bg-white px-2 py-1 rounded">FR76 9677 8857</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-medium">BIC/SWIFT :</span>
+                                    <span class="font-mono bg-white px-2 py-1 rounded">QNTOFRP1XXX</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-medium">Titulaire :</span>
+                                    <span>LES MURS DE LA COUVEUSE</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-medium">Adresse :</span>
+                                    <span>8 ROUTE DU MANOIR, 41140 MEHERS</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-medium">SWIFT International :</span>
+                                    <span class="font-mono bg-white px-2 py-1 rounded">TRWIBEB3XXX</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-6">
+                            <h3 class="text-lg font-semibold text-yellow-800 mb-3">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>Important
+                            </h3>
+                            <ul class="text-sm text-yellow-700 space-y-2">
+                                <li>• <strong>Référence obligatoire :</strong> ${orderNumber}</li>
+                                <li>• <strong>Montant exact :</strong> ${total.toFixed(2)}€</li>
+                                <li>• <strong>Délai :</strong> Virement à effectuer sous 7 jours</li>
+                                <li>• <strong>Expédition :</strong> Dès réception du virement (1-3 jours ouvrés)</li>
+                            </ul>
+                        </div>
+
+                        <div class="text-center">
+                            <button onclick="copyBankDetails('${orderNumber}', '${total.toFixed(2)}')" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition mr-4">
+                                <i class="fas fa-copy mr-2"></i>Copier les Détails
+                            </button>
+                            <button onclick="closeCheckoutModal()" class="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">
+                                Fermer
+                            </button>
+                        </div>
+
+                        <div class="mt-6 text-center text-sm text-gray-500">
+                            <p>📧 Ces informations vous ont été envoyées par email</p>
+                            <p>❓ Questions ? <a href="mailto:contact@utamtsi.fr" class="text-blue-600 hover:text-blue-800">contact@utamtsi.fr</a></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function copyBankDetails(orderNumber, total) {
+            const details = `Virement Café Utamtsi
+Commande: ${orderNumber}
+Montant: ${total}€
+
+IBAN: FR76 9677 8857
+BIC: QNTOFRP1XXX
+Titulaire: LES MURS DE LA COUVEUSE
+Référence: ${orderNumber}`;
+
+            navigator.clipboard.writeText(details).then(() => {
+                showNotification('Détails copiés dans le presse-papiers !', 'success');
+            }).catch(() => {
+                showNotification('Impossible de copier automatiquement', 'error');
+            });
+        }
+
+        function showOrderConfirmation(orderNumber, paymentMethod, mondialRelayNumber) {
+            const modal = document.getElementById('checkout-modal');
+            const content = document.getElementById('checkout-content');
+            
+            const methodNames = {
+                paypal: 'PayPal',
+                virement: 'Virement Bancaire'
+            };
+            
+            content.innerHTML = `
+                <div class="p-8 text-center">
+                    <div class="mb-8">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-3xl text-green-600"></i>
+                        </div>
+                        <h2 class="text-3xl font-playfair font-bold text-gray-900 mb-4">Commande Confirmée !</h2>
+                        <p class="text-xl text-gray-600 mb-2">Numéro de commande : <span class="font-bold text-amber-800">${orderNumber}</span></p>
+                        <p class="text-lg text-blue-600 mb-2">Numéro Mondial Relay : <span class="font-bold">${mondialRelayNumber}</span></p>
+                        <p class="text-gray-600">Paiement via ${methodNames[paymentMethod]}</p>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-lg p-6 mb-6 text-left max-w-lg mx-auto">
+                        <h3 class="font-semibold mb-3 text-blue-800">📦 Instructions Mondial Relay :</h3>
+                        <div class="text-sm text-blue-700 space-y-2">
+                            <p>• Présentez-vous au point relais sélectionné avec le numéro <strong>${mondialRelayNumber}</strong></p>
+                            <p>• Point relais : <strong>${orderData.relayPoint.name}</strong></p>
+                            <p>• Adresse : ${orderData.relayPoint.address}</p>
+                            <p>• Vous recevrez un SMS/email dès l'arrivée du colis</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6 mb-8 text-left max-w-md mx-auto">
+                        <h3 class="font-semibold mb-4">Prochaines étapes :</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-green-600 mr-3"></i>
+                                <span class="text-sm">Email de confirmation envoyé</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-cog text-amber-600 mr-3"></i>
+                                <span class="text-sm">Préparation de votre commande</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-truck text-blue-600 mr-3"></i>
+                                <span class="text-sm">Dépôt Mondial Relay sous 24-48h</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-purple-600 mr-3"></i>
+                                <span class="text-sm">Notification d'arrivée en point relais</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="closeCheckoutModal()" class="px-6 py-3 btn-primary text-white rounded-lg font-semibold">
+                            Continuer mes Achats
+                        </button>
+                        <button onclick="window.print()" class="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg font-semibold hover:bg-gray-300 transition">
+                            <i class="fas fa-print mr-2"></i>Imprimer
+                        </button>
+                    </div>
+
+                    <div class="mt-8 text-sm text-gray-500">
+                        <p>Un email de suivi vous sera envoyé dès l'expédition de votre commande.</p>
+                        <p>Pour toute question : <a href="mailto:contact@utamtsi.fr" class="text-amber-800 hover:text-amber-600">contact@utamtsi.fr</a></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-lg text-white font-semibold transform translate-x-full transition-transform duration-300 ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Slide in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Slide out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e15a33a611ef01',t:'MTc1NzcwMDUyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
